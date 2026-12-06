@@ -147,6 +147,9 @@ Scope {
       WlrLayershell.layer: WlrLayer.Overlay
       required property var modelData
       screen: modelData
+      // unmap when empty: a permanently-mapped 380x1 overlay window
+      // blocks Hyprland direct scanout (solitary) for fullscreen games
+      visible: server.trackedNotifications.values.length > 0
       anchors {
         top: true
         right: true
