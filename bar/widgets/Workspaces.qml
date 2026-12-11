@@ -14,8 +14,8 @@ Repeater {
     text: kanjiNumerals[index]
     color: isActive ? Theme.rosewater : (ws ? Theme.text : Theme.surface1)
 
-    font.family: "Noto Sans CJK JP"
-    font.pixelSize: 16
+    font.family: Theme.fontCjk
+    font.pixelSize: Theme.fontCjkSize
     font.bold: true
 
     MouseArea {
