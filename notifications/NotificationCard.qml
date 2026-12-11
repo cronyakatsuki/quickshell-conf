@@ -56,8 +56,8 @@ Rectangle {
         visible: text !== ""
         text: card.cardBody
         color: Theme.text
-        font.family: "Adwaita Sans"
-        font.pixelSize: Theme.fontSize - 1
+        font.family: Theme.fontUi
+        font.pixelSize: Theme.fontSizeSmall
         font.bold: false
         wrapMode: Text.WordWrap
       }
