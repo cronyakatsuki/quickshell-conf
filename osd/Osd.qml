@@ -145,7 +145,7 @@ Scope {
             text: volumeOsd.muted ? "󰖁" : volumeOsd.volume > 0.66 ? "󰕾" : volumeOsd.volume > 0.33 ? "󰖀" : "󰕿"
             color: Theme.blue
             font.family: Theme.fontIcons
-            font.pixelSize: 60
+            font.pixelSize: Theme.fontSizeXl
           }
           Text {
             text: Math.round(volumeOsd.volume * 100).toString().padStart(2, "0") + "%"
