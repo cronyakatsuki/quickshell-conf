@@ -8,7 +8,12 @@ Singleton {
   // fonts
   readonly property string fontIcons: "Symbols Nerd Font Mono"
   readonly property string fontText: "Monaspace Neon Frozen"
+  readonly property string fontCjk: "Noto Sans CJK JP"
+  readonly property string fontUi: "Adwaita Sans"
   readonly property int fontSize: 16
+  readonly property int fontCjkSize: 16
+  readonly property int fontSizeSmall: 13
+  readonly property int fontSizeXl: 60
   readonly property int iconSize: 16
 
   // colors
