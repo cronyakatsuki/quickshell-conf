@@ -1,5 +1,6 @@
 import Quickshell
 import QtQuick.Layouts
+import qs.services
 import "widgets"
 
 Scope {
@@ -21,7 +22,7 @@ Scope {
       implicitHeight: 30
 
       // chage background bg
-      color: "#181825"
+      color: Theme.mantle
 
       RowLayout {
         id: left
