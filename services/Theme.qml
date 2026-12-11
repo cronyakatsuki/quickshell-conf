@@ -14,7 +14,7 @@ Singleton {
   readonly property int fontCjkSize: 16
   readonly property int fontSizeSmall: 13
   readonly property int fontSizeXl: 60
-  readonly property int fontSizeLauncher: 21 // app launcher; ~fuzzel's size=15pt rendering
+  readonly property int fontSizeLauncher: 21 // ~fuzzel size=15pt
   readonly property int iconSize: 16
 
   // colors
