@@ -66,7 +66,7 @@ Rectangle {
         text: card.cardAppName
         color: Theme.surface2
         font.family: Theme.fontText
-        font.pixelSize: Theme.fontSize - 1
+        font.pixelSize: Theme.fontSizeSmall
         font.bold: false
         wrapMode: Text.WordWrap
       }
@@ -77,7 +77,7 @@ Rectangle {
       text: card.cardTime
       color: Theme.surface2
       font.family: Theme.fontText
-      font.pixelSize: Theme.fontSize - 1
+      font.pixelSize: Theme.fontSizeSmall
       font.bold: false
     }
   }
