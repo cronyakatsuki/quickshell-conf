@@ -1,5 +1,6 @@
 import Quickshell.Hyprland
 import QtQuick
+import qs.services
 
 Repeater {
   id: root
@@ -11,7 +12,7 @@ Repeater {
     property var ws: Hyprland.workspaces.values.find(w => w.id === index + 1)
     property bool isActive: Hyprland.focusedWorkspace?.id === (index + 1)
     text: kanjiNumerals[index]
-    color: isActive ? "#f5e0dc" : (ws ? "#cdd6f4" : "#45475a")
+    color: isActive ? Theme.rosewater : (ws ? Theme.text : Theme.surface1)
 
     font.family: "Noto Sans CJK JP"
     font.pixelSize: 16
