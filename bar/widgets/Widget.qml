@@ -5,7 +5,7 @@ Item {
   id: root
   property string glyph: ""
   property string label: ""
-  property color accent: "#ff0000"
+  property color accent: Theme.text
   property bool showUnderline: true
   property real spacing: 4
 
