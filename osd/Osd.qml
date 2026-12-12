@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell.Services.Pipewire
 import Quickshell.Services.UPower
 import qs.services
+import qs.components
 
 Scope {
 
@@ -46,15 +47,11 @@ Scope {
         item: perfbox
       }
 
-      Rectangle {
+      Card {
         id: perfbox
         anchors.horizontalCenter: parent.horizontalCenter
         implicitWidth: 300
         implicitHeight: 100
-        radius: 12
-        color: Theme.base
-        border.color: Theme.lavender
-        border.width: 2
 
         Text {
           text: PowerProfile.toString(PowerProfiles.profile)
@@ -127,15 +124,11 @@ Scope {
         item: box
       }
 
-      Rectangle {
+      Card {
         id: box
         anchors.horizontalCenter: parent.horizontalCenter
         implicitWidth: row.implicitWidth + 40
         implicitHeight: row.implicitHeight + 30
-        radius: 12
-        color: Theme.base
-        border.color: Theme.lavender
-        border.width: 2
 
         RowLayout {
           id: row
