@@ -5,6 +5,7 @@ import Quickshell.Wayland
 import QtQuick
 import QtQuick.Layouts
 import qs.services
+import qs.components
 
 Scope {
   id: root
@@ -72,12 +73,10 @@ Scope {
 
       exclusionMode: ExclusionMode.Ignore
 
-      Rectangle {
+      Card {
         anchors.fill: parent
-        radius: 10
-        color: Theme.base
-        border.width: 2
-        border.color: Theme.lavender
+        radiusValue: 10
+        borderColor: Theme.lavender
 
         ColumnLayout {
           id: centerCol
