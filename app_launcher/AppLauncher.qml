@@ -90,7 +90,12 @@ Scope {
       // Launch
       function launchEntry(entry) {
         AppLauncherState.recordLaunch(entry.id);
-        Quickshell.execDetached(["uwsm", "app", "--", entry.id + ".desktop"]);
+        // uwsm only accepts spec-valid entry ids; steam shortcuts with spaces
+        // fail validation — pass their parsed Exec command instead
+        if (/^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$/.test(entry.id))
+          Quickshell.execDetached(["uwsm", "app", "--", entry.id + ".desktop"]);
+        else
+          Quickshell.execDetached(["uwsm", "app", "--", ...entry.command]);
         AppLauncherState.hide();
       }
 
