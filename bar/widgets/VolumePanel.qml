@@ -6,18 +6,11 @@ import Quickshell.Services.Pipewire
 import qs.services
 import qs.components
 
-PopupWindow {
-  color: "transparent"
+Popup {
+  id: popup
 
-  visible: false
   implicitWidth: 280
   implicitHeight: content.implicitHeight + 2 * content.anchors.margins + 75
-
-  anchor {
-    item: buttonArea
-    edges: Edges.Bottom
-    gravity: Edges.Bottom
-  }
 
   Card {
     id: root

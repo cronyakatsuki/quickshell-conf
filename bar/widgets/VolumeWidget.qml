@@ -27,28 +27,11 @@ Item {
   MouseArea {
     id: buttonArea
     anchors.fill: parent
-    onClicked: popup.visible = !popup.visible
+    onClicked: popup.toggle()
   }
 
   VolumePanel {
     id: popup
-  }
-
-  PanelWindow {
-    anchors {
-      top: true
-      bottom: true
-      left: true
-      right: true
-    }
-    exclusionMode: ExclusionMode.Ignore
-    color: "transparent"
-
-    visible: popup.visible
-    MouseArea {
-      id: dismissArea
-      anchors.fill: parent
-      onClicked: popup.visible = false
-    }
+    anchorItem: buttonArea
   }
 }
