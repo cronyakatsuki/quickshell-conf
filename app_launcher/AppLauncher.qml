@@ -90,7 +90,7 @@ Scope {
       // Launch
       function launchEntry(entry) {
         AppLauncherState.recordLaunch(entry.id);
-        Quickshell.execDetached(["uwsm", "app", "--", entry.id]);
+        Quickshell.execDetached(["uwsm", "app", "--", entry.id + ".desktop"]);
         AppLauncherState.hide();
       }
 
