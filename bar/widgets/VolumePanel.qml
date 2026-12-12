@@ -19,14 +19,10 @@ PopupWindow {
     gravity: Edges.Bottom
   }
 
-  Rectangle {
+  Card {
     id: root
-    color: Theme.base
-    border.width: 2
-    border.color: Theme.overlay0
-
     anchors.fill: parent
-    radius: 12
+    borderColor: Theme.overlay0
 
     readonly property PwNode sink: Pipewire.defaultAudioSink
     readonly property real volume: sink?.audio.volume ?? 0
