@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell.Bluetooth
 import qs.services
+import qs.components
 
 Item {
   id: root

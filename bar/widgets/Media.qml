@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell.Services.Mpris
 import qs.services
+import qs.components
 
 Item {
   id: root

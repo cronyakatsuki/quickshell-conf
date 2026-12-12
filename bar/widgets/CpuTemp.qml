@@ -1,6 +1,7 @@
 import Quickshell.Io
 import QtQuick
 import qs.services
+import qs.components
 
 Item {
   id: root

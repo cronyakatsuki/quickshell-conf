@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Services.Pipewire
 import qs.services
+import qs.components
 
 PopupWindow {
   color: "transparent"
