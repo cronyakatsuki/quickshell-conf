@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Effects
 import qs.components
 import qs.lockscreen
+import qs.services
 
 WlSessionLock {
   id: lock
@@ -80,6 +81,68 @@ WlSessionLock {
             duration: 350
             easing.type: Easing.OutBack
             easing.overshoot: 1.2
+          }
+        }
+      }
+
+      Row {
+        anchors {
+          bottom: parent.bottom
+          bottomMargin: 150
+          horizontalCenter: parent.horizontalCenter
+        }
+
+        spacing: dpmsButton.width / 2
+
+        Rectangle {
+          id: dpmsButton
+          width: 80
+          height: width
+          radius: width / 2
+          color: Theme.base
+          border.width: Theme.borderWidth
+          border.color: Theme.lavender
+
+          Text {
+            text: "󰶐"
+            color: Theme.blue
+            font.family: Theme.fontIcons
+            font.pixelSize: dpmsButton.width / 2
+            anchors {
+              verticalCenter: parent.verticalCenter
+              horizontalCenter: parent.horizontalCenter
+            }
+          }
+
+          MouseArea {
+            anchors.fill: parent
+            onClicked: Quickshell.execDetached(["hyprctl", "dispatch", "hl.dsp.dpms({action = \"off\"})"])
+          }
+        }
+
+        Rectangle {
+          id: sleepButton
+          width: 80
+          height: width
+          radius: width / 2
+          color: Theme.base
+          border.width: Theme.borderWidth
+          border.color: Theme.lavender
+
+          Text {
+            text: "󰒲"
+            color: Theme.blue
+            font.family: Theme.fontIcons
+            font.pixelSize: sleepButton.width / 2
+            anchors {
+              verticalCenter: parent.verticalCenter
+              horizontalCenter: parent.horizontalCenter
+            }
+          }
+
+          MouseArea {
+            anchors.fill: parent
+            onClicked: Quickshell.execDetached(["systemctl", "suspend"])
           }
         }
       }
