@@ -2,7 +2,6 @@ import Quickshell
 import Quickshell.Wayland
 import QtQuick
 import QtQuick.Layouts
-import Quickshell.Services.Pipewire
 import Quickshell.Services.UPower
 import qs.services
 import qs.components
@@ -72,14 +71,10 @@ Scope {
       required property var modelData
       screen: modelData
 
-      readonly property PwNode sink: Pipewire.defaultAudioSink
-      readonly property real volume: sink?.audio.volume ?? 0
-      readonly property bool muted: sink?.audio.muted ?? false
+      readonly property real volume: Audio.volume
+      readonly property bool muted: Audio.muted
       property bool armed: false
 
-      PwObjectTracker {
-        objects: [volumeOsd.sink]
-      }
       visible: false
       color: "transparent"
       exclusionMode: ExclusionMode.Ignore
@@ -135,13 +130,13 @@ Scope {
           anchors.centerIn: parent
           spacing: 10
           Text {
-            text: volumeOsd.muted ? "󰖁" : volumeOsd.volume > 0.66 ? "󰕾" : volumeOsd.volume > 0.33 ? "󰖀" : "󰕿"
+            text: Audio.glyph(Audio.volume, Audio.muted)
             color: Theme.blue
             font.family: Theme.fontIcons
             font.pixelSize: Theme.fontSizeXl
           }
           Text {
-            text: Math.round(volumeOsd.volume * 100).toString().padStart(2, "0") + "%"
+            text: Audio.percent(Audio.volume)
             color: Theme.text
             font.family: Theme.fontText
             font.pixelSize: Theme.fontSize + 20

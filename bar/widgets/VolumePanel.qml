@@ -17,10 +17,6 @@ Popup {
     anchors.fill: parent
     borderColor: Theme.overlay0
 
-    readonly property PwNode sink: Pipewire.defaultAudioSink
-    readonly property real volume: sink?.audio.volume ?? 0
-    readonly property bool muted: sink?.audio.muted ?? false
-
     readonly property list<PwNode> outputNodes: {
       const nodes = Pipewire.nodes.values.filter(n => n.isSink && !n.isStream);
       return nodes;
@@ -38,14 +34,14 @@ Popup {
         Layout.fillWidth: true
         model: root.outputNodes
         textRole: "description"
-        currentIndex: root.outputNodes.findIndex(n => n === root.sink)
+        currentIndex: root.outputNodes.findIndex(n => n === Audio.sink)
         onActivated: index => Pipewire.preferredDefaultAudioSink = root.outputNodes[index]
       }
 
       RowLayout {
         Widget {
           id: volumeText
-          label: Math.round(root.volume * 100).toString().padStart(2, "0") + "%"
+          label: Audio.percent(Audio.volume)
           accent: Theme.text
           showUnderline: false
         }
@@ -54,19 +50,19 @@ Popup {
           Layout.fillWidth: true
           from: 0
           to: 1
-          value: root.volume
-          onMoved: root.sink.audio.volume = value
+          value: Audio.volume
+          onMoved: Audio.sink.audio.volume = value
         }
         Widget {
           id: muteButton
-          glyph: root.muted ? "󰖁" : root.volume > 0.66 ? "󰕾" : root.volume > 0.33 ? "󰖀" : "󰕿"
-          accent: root?.muted ? Theme.red : Theme.text
+          glyph: Audio.glyph(Audio.volume, Audio.muted)
+          accent: Audio.muted ? Theme.red : Theme.text
           showUnderline: false
 
           MouseArea {
             id: muteArea
             anchors.fill: parent
-            onClicked: root.sink.audio.muted = !root.muted
+            onClicked: Audio.sink.audio.muted = !Audio.muted
           }
         }
       }
