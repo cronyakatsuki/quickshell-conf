@@ -116,7 +116,10 @@ WlSessionLock {
 
           MouseArea {
             anchors.fill: parent
-            onClicked: Quickshell.execDetached(["hyprctl", "dispatch", "hl.dsp.dpms({action = \"off\"})"])
+            onClicked: {
+              Quickshell.execDetached(["hyprctl", "dispatch", "hl.dsp.dpms({action = \"off\"})"]);
+              authCard.refocus();
+            }
           }
         }
 
@@ -142,16 +145,23 @@ WlSessionLock {
 
           MouseArea {
             anchors.fill: parent
-            onClicked: Quickshell.execDetached(["systemctl", "suspend"])
+            onClicked: {
+              Quickshell.execDetached(["systemctl", "suspend"]);
+              authCard.refocus();
+            }
           }
         }
       }
 
+      Component.onCompleted: authCard.refocusSoon()
+
       Connections {
         target: LockScreenState
         function onLockedChanged() {
-          if (LockScreenState.locked)
+          if (LockScreenState.locked) {
             authCard.clear();
+            authCard.refocusSoon();
+          }
         }
       }
     }

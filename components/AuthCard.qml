@@ -13,9 +13,24 @@ Item {
 
   signal accepted(string password)
 
+  Timer {
+    id: focusTimer
+
+    interval: 50
+    repeat: false
+    onTriggered: pwField.forceActiveFocus()
+  }
+
+  function refocus() {
+    pwField.forceActiveFocus();
+  }
+
+  function refocusSoon() {
+    focusTimer.restart();
+  }
+
   function clear() {
     pwField.text = "";
-    pwField.forceActiveFocus();
   }
 
   onAuthFailedChanged: {
@@ -134,6 +149,14 @@ Item {
           onAccepted: {
             if (text.length > 0)
               root.accepted(text);
+          }
+
+          Keys.onPressed: function (event) {
+            if (event.key === Qt.Key_Escape) {
+              if (!root.authenticating)
+                root.clear();
+              event.accepted = true;
+            }
           }
         }
 
