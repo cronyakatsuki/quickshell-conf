@@ -1,13 +1,14 @@
 import Quickshell.Wayland
 import QtQuick
 import qs.services
+import qs.helpers
 
 Text {
   id: title
   text: {
     const toplevel = ToplevelManager.activeToplevel;
     if (toplevel) {
-      return toplevel.title.length > 50 ? toplevel.title.slice(0, 47) + "…" : toplevel.title;
+      return toplevel ? Format.truncate(toplevel.title, 50) : "";
     } else {
       return "";
     }

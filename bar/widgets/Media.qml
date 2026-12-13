@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell.Services.Mpris
 import qs.services
 import qs.components
+import qs.helpers
 
 Item {
   id: root
@@ -22,7 +23,7 @@ Item {
     glyph: root.title ? "" : ""
     label: {
       const label = root.artist ? `${root.artist} - ${root.title}` : root.title;
-      return label.length > 40 ? label.slice(0, 37) + "…" : label;
+      return Format.truncate(label, 40);
     }
     accent: Theme.pink
     showUnderline: false
