@@ -5,9 +5,9 @@ Rectangle {
   id: root
 
   // Panel geometry
-  property real radiusValue: 12
+  property real radiusValue: Theme.radius
   property color borderColor: Theme.lavender
-  property real borderWidth: 2
+  property real borderWidth: Theme.borderWidth
 
   radius: root.radiusValue
   color: Theme.base

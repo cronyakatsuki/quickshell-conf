@@ -34,7 +34,7 @@ Variants {
     ColumnLayout {
       id: column
       width: parent.width
-      spacing: 14
+      spacing: Theme.spacing
 
       Repeater {
         model: NotificationService.popups

@@ -150,9 +150,9 @@ Scope {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.verticalCenter: parent.verticalCenter
 
-        radius: 10
+        radius: Theme.radiumMedium
         border.color: Theme.lavender
-        border.width: 2
+        border.width: Theme.borderWidth
         color: Theme.base
 
         Column {

@@ -18,9 +18,9 @@ Rectangle {
   width: notificationWidth
   implicitHeight: cardLayout.implicitHeight + 20
   height: implicitHeight
-  radius: 8
+  radius: Theme.radiusSmall
   color: cardBg
-  border.width: 2
+  border.width: Theme.borderWidth
   border.color: cardBorder
 
   RowLayout {

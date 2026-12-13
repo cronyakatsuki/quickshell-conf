@@ -29,7 +29,7 @@ Scope {
         anchors.left: parent.left
         anchors.verticalCenter: parent.verticalCenter
         anchors.leftMargin: 6
-        spacing: 14
+        spacing: Theme.spacing
         Workspaces {}
         ActiveWindow {}
       }
@@ -38,7 +38,7 @@ Scope {
         id: middle
         anchors.centerIn: parent
         anchors.verticalCenter: parent.verticalCenter
-        spacing: 14
+        spacing: Theme.spacing
         Media {}
       }
 
@@ -47,7 +47,7 @@ Scope {
         anchors.right: parent.right
         anchors.verticalCenter: parent.verticalCenter
         anchors.rightMargin: 6
-        spacing: 14
+        spacing: Theme.spacing
         CpuUsage {}
         CpuTemp {}
         MemoryUsage {}

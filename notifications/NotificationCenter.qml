@@ -31,14 +31,14 @@ Variants {
 
     Card {
       anchors.fill: parent
-      radiusValue: 10
+      radiusValue: Theme.radiumMedium
       borderColor: Theme.lavender
 
       ColumnLayout {
         id: centerCol
         anchors.fill: parent
         anchors.margins: 12
-        spacing: 14
+        spacing: Theme.spacing
 
         RowLayout {
           Layout.fillWidth: true

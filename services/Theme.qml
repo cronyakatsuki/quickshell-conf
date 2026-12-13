@@ -44,4 +44,11 @@ Singleton {
   readonly property string base: "#1e1e2e"
   readonly property string mantle: "#181825"
   readonly property string crust: "#11111b"
+
+  // metrics
+  readonly property int radius: 12
+  readonly property int radiumMedium: 10
+  readonly property int radiusSmall: 8
+  readonly property int borderWidth: 2
+  readonly property int spacing: 14
 }
