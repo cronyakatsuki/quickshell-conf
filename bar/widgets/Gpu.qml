@@ -1,3 +1,5 @@
+// Nvidia GPU: util% and temp in one label, both polled from nvidia-smi
+// by the Gpu service every 2s.
 import qs.services
 import qs.components
 
