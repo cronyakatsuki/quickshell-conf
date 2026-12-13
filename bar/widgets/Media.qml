@@ -17,7 +17,7 @@ Item {
   readonly property string title: player?.trackTitle ?? ""
   readonly property string artist: player?.trackArtists?.join(", ") ?? ""
 
-  Widget {
+  Indicator {
     id: widget
     glyph: root.title ? "" : ""
     label: {

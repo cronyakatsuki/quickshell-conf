@@ -39,7 +39,7 @@ Popup {
       }
 
       RowLayout {
-        Widget {
+        Indicator {
           id: volumeText
           label: Audio.percent(Audio.volume)
           accent: Theme.text
@@ -53,7 +53,7 @@ Popup {
           value: Audio.volume
           onMoved: Audio.sink.audio.volume = value
         }
-        Widget {
+        Indicator {
           id: muteButton
           glyph: Audio.glyph(Audio.volume, Audio.muted)
           accent: Audio.muted ? Theme.red : Theme.text

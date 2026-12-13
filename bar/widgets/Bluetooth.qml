@@ -15,7 +15,7 @@ Item {
   readonly property bool deviceConnected: devices.some(d => d.connected)
   readonly property int connectedCount: devices.filter(d => d.connected).length
 
-  Widget {
+  Indicator {
     id: widget
     glyph: root.deviceConnected ? "󰂱" : root.enabled ? "󰂯" : "󰂲"
     label: root.connectedCount > 0 ? root.connectedCount.toString() : ""

@@ -2,7 +2,7 @@ import QtQuick
 import qs.services
 import qs.components
 
-Widget {
+Indicator {
   id: widget
   glyph: Audio.glyph(Audio.volume, Audio.muted)
   label: Audio.percent(Audio.volume)

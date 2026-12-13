@@ -1,7 +1,7 @@
 import qs.services
 import qs.components
 
-Widget {
+Indicator {
   id: widget
   glyph: ""
   label: Cpu.tempPath === "" ? "--°C" : Math.round(Cpu.temp) + "°C"

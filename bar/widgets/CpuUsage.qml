@@ -1,7 +1,7 @@
 import qs.services
 import qs.components
 
-Widget {
+Indicator {
   id: widget
   glyph: "󰻠"
   label: Math.round(Cpu.usage * 100).toString().padStart(2, "0") + "%"
