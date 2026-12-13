@@ -1,3 +1,7 @@
+// One notification, drawn as a card. Pure looks — both the popup and the
+// notification center hand me their data as properties; this file knows
+// nothing about the notification service itself.
+// Layout, left to right: app image | summary + body + app name | time.
 import QtQuick
 import QtQuick.Layouts
 import qs.services
@@ -29,6 +33,7 @@ Rectangle {
     anchors.margins: 10
     spacing: 10
 
+    // the picture: notification image if there is one, else the app icon
     Image {
       Layout.preferredHeight: 36
       Layout.preferredWidth: 36
@@ -38,6 +43,7 @@ Rectangle {
       source: card.cardImage || card.cardAppIcon || ""
     }
 
+    // the text column: summary (bold) → body → app name (dimmed)
     ColumnLayout {
       Layout.fillWidth: true
       spacing: 2
@@ -72,6 +78,7 @@ Rectangle {
       }
     }
 
+    // timestamp, top right corner
     Text {
       Layout.alignment: Qt.AlignTop | Qt.AlignRight
       text: card.cardTime

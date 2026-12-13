@@ -1,3 +1,6 @@
+// The bar's volume bit: glyph + percent straight from the Audio service.
+// Click = open the VolumePanel popup right below this widget (Popup.qml
+// handles the anchoring and the click-away-to-close part).
 import QtQuick
 import qs.services
 import qs.components

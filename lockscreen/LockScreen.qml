@@ -1,3 +1,12 @@
+// lockscreen/LockScreen.qml — the actual lock screen window.
+// How the two lockscreen files split the work: this one talks to the
+// compositor (WlSessionLock = "lock the screen now"), while
+// LockScreenState keeps the shared flags (locked? checking password?) so
+// outside triggers like stasis can lock without knowing about this file.
+// When locked flips true the compositor hides everything else and shows
+// our surface: blurred wallpaper → dark overlay → AuthCard in the middle,
+// screen-off + suspend buttons at the bottom.
+
 import Quickshell
 import Quickshell.Wayland
 import QtQuick
@@ -11,6 +20,9 @@ WlSessionLock {
 
   locked: LockScreenState.locked
 
+  // if the lock ends some other way (surface dies etc.), write that back
+  // into the shared state — otherwise the singleton would still say
+  // "locked" while the desktop is usable again
   onLockedChanged: {
     if (LockScreenState.locked !== locked) {
       LockScreenState.locked = locked;
@@ -85,6 +97,9 @@ WlSessionLock {
         }
       }
 
+      // screen-off + suspend buttons — SAFE, non-session actions only.
+      // Lesson (2026-10-25): logout/reboot from inside a lock surface
+      // hardlocks it; session-exit actions belong in a power menu instead.
       Row {
         anchors {
           bottom: parent.bottom
@@ -153,6 +168,10 @@ WlSessionLock {
         }
       }
 
+      // focus ritual: refocusSoon defers past the surface-mapping handshake
+      // (forceActiveFocus is silently dropped before the compositor grants
+      // keyboard to a freshly mapped lock surface). Both hooks needed:
+      // Component.onCompleted = first map, Connections = every re-lock.
       Component.onCompleted: authCard.refocusSoon()
 
       Connections {

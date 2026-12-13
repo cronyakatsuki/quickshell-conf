@@ -1,3 +1,8 @@
+// notifications/NotificationCenter.qml — the panel that lists my whole
+// notification history, top right. Click a card to remove it, "Clear
+// All" to empty the list. Nothing is stored here — the list lives in
+// NotificationService and this file only draws it.
+
 import Quickshell
 import Quickshell.Wayland
 import QtQuick
@@ -69,6 +74,8 @@ Variants {
           clip: true
           spacing: 10
           Layout.fillWidth: true
+          // never grow past 500px tall — the window is sized from this
+          // column, so without the cap one big history would overflow
           Layout.preferredHeight: Math.min(Math.max(contentHeight, 1), 500)
 
           delegate: NotificationCard {

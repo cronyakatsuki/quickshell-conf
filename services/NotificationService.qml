@@ -1,3 +1,18 @@
+// services/NotificationService.qml — my notification daemon (the thing
+// other apps send notifications to; replaces swaync). Three things live
+// here:
+//   - the server itself (NotificationServer)
+//   - history: everything that ever arrived, newest first — the
+//     notification center reads this list
+//   - popups: the toasts currently on screen (the real notification
+//     objects, so I can dismiss them properly later)
+// dnd (do not disturb) only hides the popups — history still records
+// everything.
+// A note that saves debugging later: dismissPopup() must both untrack
+// the notification AND call n.dismiss(), or the sending app thinks its
+// notification is still showing. The lastGeneration check in
+// onNotification stops a shell reload from re-showing old stuff.
+
 pragma Singleton
 
 import Quickshell

@@ -1,3 +1,9 @@
+// notifications/NotificationPopup.qml — the toasts, top right. Draws
+// whatever sits in NotificationService.popups — those are the real
+// notification objects, so closing one goes through the service
+// (dismissPopup), never done from here directly. Normal notifications
+// vanish after 5s; critical ones (red border) wait until I click them.
+
 import Quickshell
 import Quickshell.Services.Notifications
 import Quickshell.Wayland

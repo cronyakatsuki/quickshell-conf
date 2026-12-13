@@ -1,3 +1,7 @@
+// components/Indicator.qml — icon + value with an optional underline,
+// the standard look for a stat in the bar (CPU%, volume, bluetooth...).
+// The underline width = the whole widget, sitting at the text baseline.
+
 import QtQuick
 import qs.services
 

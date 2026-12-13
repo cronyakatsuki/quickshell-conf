@@ -1,3 +1,18 @@
+// components/AuthCard.qml — the login box: clock + password field + the
+// shake animation on a wrong password. It only handles the LOOKS — it
+// knows nothing about PAM. What it hands to whoever uses it:
+//   goes in:   authenticating / authFailed (true/false flags)
+//   goes out:  accepted(password) — Enter pressed with some text
+//   functions: clear() / refocus() / refocusSoon()
+//
+// Focus rules (learned the hard way): the password box must ALWAYS have
+// the keyboard while the lock is up, or typing goes nowhere. Two ways to
+// give it back:
+//   refocus()      right now — for button clicks that steal focus
+//   refocusSoon()  after 50ms — for a lock surface that just appeared,
+//                  where the compositor has not handed us the keyboard
+//                  yet and an instant focus call gets dropped
+
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
@@ -21,6 +36,7 @@ Item {
     onTriggered: pwField.forceActiveFocus()
   }
 
+  // see the focus rules in the header: now vs. in 50ms
   function refocus() {
     pwField.forceActiveFocus();
   }
@@ -29,6 +45,8 @@ Item {
     focusTimer.restart();
   }
 
+  // wipes the field; callers that also want focus back pair it with
+  // refocus()/refocusSoon() (e.g. Escape, re-lock)
   function clear() {
     pwField.text = "";
   }

@@ -1,3 +1,7 @@
+// Volume popup — the panel that opens when I click the volume widget.
+// This is the reference consumer of components/Popup.qml: the content
+// goes in the Popup, anchorItem is the bar widget it hangs off.
+// Inside: output picker (ComboBox), volume slider, mute button.
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
@@ -17,6 +21,8 @@ Popup {
     anchors.fill: parent
     borderColor: Theme.overlay0
 
+    // real output devices only — "sink and not a stream" filters out
+    // app audio streams that also show up in the Pipewire node list
     readonly property list<PwNode> outputNodes: {
       const nodes = Pipewire.nodes.values.filter(n => n.isSink && !n.isStream);
       return nodes;
@@ -34,10 +40,13 @@ Popup {
         Layout.fillWidth: true
         model: root.outputNodes
         textRole: "description"
+        // opens with the current default output selected
         currentIndex: root.outputNodes.findIndex(n => n === Audio.sink)
+        // picking a row makes that device the system default output
         onActivated: index => Pipewire.preferredDefaultAudioSink = root.outputNodes[index]
       }
 
+      // volume slider + mute toggle in one row
       RowLayout {
         Indicator {
           id: volumeText

@@ -1,3 +1,6 @@
+// Now-playing widget (MPRIS). Shows "artist - title", cut to 40 chars.
+// Right-click = play/pause. No underline so it reads as "media" and not
+// as another stat like the CPU/memory widgets.
 import QtQuick
 import Quickshell.Services.Mpris
 import qs.services
@@ -10,6 +13,8 @@ Item {
   implicitWidth: widget.implicitWidth
   implicitHeight: widget.implicitHeight
 
+  // prefer the player that is actually playing; if none is, fall back to
+  // whatever player exists at all (and to nothing if there is none)
   readonly property MprisPlayer player: {
     const playing = Mpris.players.values.find(p => p.isPlaying);
     return playing ?? Mpris.players.values[0] ?? null;
@@ -35,6 +40,7 @@ Item {
     acceptedButtons: Qt.LeftButton | Qt.RightButton
     readonly property bool canTogglePlaying: root.player?.canTogglePlaying ?? false
     onClicked: mouse => {
+      // only right-click acts (play/pause); left-click is ignored for now
       if (mouse.button !== Qt.RightButton)
         return;
       if (canTogglePlaying)

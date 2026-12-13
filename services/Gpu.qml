@@ -1,3 +1,6 @@
+// GPU service — Nvidia only (nvidia-smi has no equivalent elsewhere).
+// Polls util% + temp every 2s. If I ever go AMD, this is the file to
+// swap the command in.
 pragma Singleton
 
 import Quickshell
@@ -22,6 +25,7 @@ Singleton {
     }
   }
 
+  // the 2s heartbeat
   Timer {
     interval: 2000
     running: true

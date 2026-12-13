@@ -1,3 +1,5 @@
+// RAM usage %. Comes from the Memory service (/proc/meminfo every 2s).
+// Same padStart trick as the CPU widget — stable width, no jitter.
 import qs.services
 import qs.components
 

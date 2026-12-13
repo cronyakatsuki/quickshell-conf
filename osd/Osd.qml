@@ -1,3 +1,10 @@
+// osd/Osd.qml — the little popups that flash on volume change and on
+// power profile change, one window per screen. Both work the same way:
+// show on change → hide again after 1.5s (timer restarts on every
+// change). The mask line is the important bit: it makes the rest of the
+// fullscreen window click-through, so only the card itself blocks the
+// mouse.
+
 import Quickshell
 import Quickshell.Wayland
 import QtQuick
@@ -90,6 +97,9 @@ Scope {
         bottom: 500
       }
 
+      // 500ms grace before OSD reactions: at session start ALL Pipewire
+      // state flips once → without the grace the OSD pops on login.
+      // Same first-sample problem as Cpu's prevTotal guard.
       Timer {
         interval: 500
         running: true

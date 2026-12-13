@@ -1,3 +1,6 @@
+// Time service: one formatted date+time string for the bar and the
+// lockscreen clock. Minute precision = the clock only ticks when the
+// minute actually changes, no busywork.
 pragma Singleton
 
 import Quickshell

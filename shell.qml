@@ -1,3 +1,7 @@
+// shell.qml — the top of the whole shell. Everything gets started here.
+// Each feature lives in its own folder (bar/, notifications/, osd/,
+// app_launcher/, lockscreen/); the shared bits are services/ (data
+// singletons) and components/ (reusable widgets).
 //@ pragma UseQApplication
 //@ pragma IconTheme Papirus-Dark
 import Quickshell

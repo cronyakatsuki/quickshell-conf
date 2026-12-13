@@ -1,3 +1,8 @@
+// CPU service: usage% + temperature in one singleton.
+// How usage works: /proc/stat is a running counter since boot, so I read
+// it twice and compare (see update()). A Timer reloads everything every
+// 2 seconds. The temp path is found once at startup by digging through
+// /sys/class/hwmon (different motherboards put it in different places).
 pragma Singleton
 
 import Quickshell
@@ -15,6 +20,9 @@ Singleton {
   property real prevIdle: 0
 
   function update() {
+    // /proc/stat line 1 is the whole-CPU totals; the numbers are jiffies
+    // since boot. usage = how much of the difference between two reads
+    // was NOT idle time.
     const lines = stat.text().split("\n");
     if (!lines.length || !lines[0].startsWith("cpu "))
       return;
@@ -38,6 +46,8 @@ Singleton {
     onLoaded: root.update()
   }
 
+  // one-shot: locate the temp sensor file at startup
+  // (grep for coretemp, then for the "Package id 0" label next to it)
   Process {
     id: discover
     command: ["sh", "-c", "d=$(dirname $(grep -l '^coretemp$' /sys/class/hwmon/hwmon*/name)); l=$(grep -l 'Package id 0' $d/temp*_label); echo ${l%_label}"]
@@ -56,6 +66,7 @@ Singleton {
     onLoaded: root.temp = parseFloat(temp.text()) / 1000
   }
 
+  // the 2s heartbeat: reload both files, update() runs on each load
   Timer {
     interval: 2000
     running: true

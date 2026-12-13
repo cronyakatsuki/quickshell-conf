@@ -1,3 +1,6 @@
+// Memory service: RAM usage as 0..1. Reads /proc/meminfo every 2s.
+// Usage = 1 - (available / total) — MemAvailable is the kernel's own
+// "how much could go away if needed" estimate, better than free.
 pragma Singleton
 
 import Quickshell
@@ -30,6 +33,7 @@ Singleton {
     }
   }
 
+  // the 2s heartbeat
   Timer {
     interval: 2000
     running: true

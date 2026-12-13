@@ -1,3 +1,8 @@
+// System tray: one icon per tray app, laid out in a row.
+// Click rules (set by the tray apps themselves, I just forward them):
+//   left-click          = the app's normal action
+//   right-click         = its menu (or second action if there is no menu)
+//   menu-only apps       = open the menu on any click
 import QtQuick
 import Quickshell.Services.SystemTray
 import Quickshell.Widgets
@@ -13,6 +18,7 @@ RowLayout {
   Repeater {
     model: SystemTray.items
 
+    // one tray icon — modelData is the tray app behind it
     IconImage {
       id: icon
       required property SystemTrayItem modelData
@@ -40,6 +46,8 @@ RowLayout {
     }
   }
 
+  // the popup menu itself is drawn by quickshell's own menu widget —
+  // I only tell it which icon to anchor under and which menu to show
   QsMenuAnchor {
     id: menu
     anchor.edges: Edges.Bottom

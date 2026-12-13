@@ -1,3 +1,5 @@
+// Theme: my Catppuccin Mocha palette + fonts + sizes, in one place so I
+// can restyle the whole shell by editing only this file.
 pragma Singleton
 
 import Quickshell
@@ -17,7 +19,7 @@ Singleton {
   readonly property int fontSizeLauncher: 21 // ~fuzzel size=15pt
   readonly property int iconSize: 16
 
-  // colors
+  // colors — Catppuccin Mocha, name = the official palette names
   readonly property string rosewater: "#f5e0dc"
   readonly property string flamingo: "#f2cdcd"
   readonly property string pink: "#f5c2e7"
@@ -46,6 +48,8 @@ Singleton {
   readonly property string crust: "#11111b"
 
   // metrics
+  // NOTE: "radiumMedium" is a typo of "radius" that stuck — it is used in
+  // several files already, leave it or do a global rename someday
   readonly property int radius: 12
   readonly property int radiumMedium: 10
   readonly property int radiusSmall: 8

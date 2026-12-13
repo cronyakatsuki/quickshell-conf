@@ -1,3 +1,6 @@
+// CPU usage %. The number itself comes from the Cpu service (which reads
+// /proc/stat every 2s — widgets only draw). padStart keeps it 2 digits
+// wide so " 7%" and "17%" take the same space and the bar does not jitter.
 import qs.services
 import qs.components
 

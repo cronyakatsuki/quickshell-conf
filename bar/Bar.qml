@@ -1,3 +1,8 @@
+// bar/Bar.qml — the top bar, one per screen. Three zones: left
+// (workspaces + focused window title), middle (media), right (stats,
+// volume, bluetooth, clock, tray). The widgets read data from services/,
+// the look comes from components/.
+
 import Quickshell
 import QtQuick.Layouts
 import qs.services

@@ -1,3 +1,10 @@
+// components/Popup.qml — the popup shell my bar widgets drop their panel
+// into (VolumePanel is the example: bar widget → popup right under it).
+// It is two layers: the visible PopupWindow sticks to `anchorItem` (the
+// bar widget that opened it), and an invisible fullscreen window below it
+// catches every outside click and closes the popup — the click-away
+// behavior for free.
+
 import QtQuick
 import Quickshell
 
