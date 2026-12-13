@@ -266,7 +266,7 @@ Scope {
               anchors.centerIn: parent
               width: Math.min(parent.height - 16, parent.width - 40)
               height: width
-              source: root.filteredApps[0].icon !== "" ? "image://icon/" + root.filteredApps[0].icon : ""
+              source: root.filteredApps.length === 1 && root.filteredApps[0].icon !== "" ? "image://icon/" + root.filteredApps[0].icon : ""
               smooth: true
               mipmap: true
             }
