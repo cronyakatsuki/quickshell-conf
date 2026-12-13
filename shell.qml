@@ -8,7 +8,8 @@ import qs.app_launcher
 
 Scope {
   Bar {}
-  Notifications {}
+  NotificationCenter {}
+  NotificationPopup {}
   Osd {}
   AppLauncher {}
 }
