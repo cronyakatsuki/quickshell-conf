@@ -5,6 +5,7 @@ import qs.bar
 import qs.notifications
 import qs.osd
 import qs.app_launcher
+import qs.lockscreen
 
 Scope {
   Bar {}
@@ -12,4 +13,5 @@ Scope {
   NotificationPopup {}
   Osd {}
   AppLauncher {}
+  LockScreen {}
 }
