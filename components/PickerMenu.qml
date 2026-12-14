@@ -132,7 +132,7 @@ Scope {
       // while the menu is open the keyboard is OURS (Exclusive) — typing
       // must go to the search field, not to the focused window underneath
       WlrLayershell.keyboardFocus: menu.visible ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
-      WlrLayershell.namespace: "quickshell-picker"
+      WlrLayershell.namespace: menu.ipcTarget
 
       anchors {
         top: true
