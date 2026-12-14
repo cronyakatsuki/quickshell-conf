@@ -18,6 +18,7 @@ Variants {
   // Single notification
   PanelWindow {
     WlrLayershell.layer: WlrLayer.Overlay
+    WlrLayershell.namespace: "quickshell-notification"
     required property var modelData
     screen: modelData
     // unmap when empty — a mapped overlay blocks Hyprland scanout for fullscreen games
