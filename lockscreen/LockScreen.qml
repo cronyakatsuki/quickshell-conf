@@ -132,7 +132,7 @@ WlSessionLock {
           MouseArea {
             anchors.fill: parent
             onClicked: {
-              Quickshell.execDetached(["hyprctl", "dispatch", "hl.dsp.dpms({action = \"off\"})"]);
+              Quickshell.execDetached(["umbriel", "msg", "dpms-off"]);
               authCard.refocus();
             }
           }
