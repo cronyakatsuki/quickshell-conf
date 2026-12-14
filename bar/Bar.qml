@@ -16,6 +16,9 @@ Scope {
       required property var modelData
       screen: modelData
 
+      // Hide on fullscreen window, so that direct scanout can work
+      visible: !UmbrielState.activeFullscreen
+
       // anchor the bar to the top of the screen
       anchors {
         top: true
