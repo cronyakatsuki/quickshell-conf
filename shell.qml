@@ -10,6 +10,7 @@ import qs.notifications
 import qs.osd
 import qs.app_launcher
 import qs.lockscreen
+import qs.polkit
 
 Scope {
   Bar {}
@@ -18,4 +19,5 @@ Scope {
   Osd {}
   AppLauncher {}
   LockScreen {}
+  Polkit {}
 }
