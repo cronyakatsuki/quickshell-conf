@@ -4,8 +4,8 @@
 // Everything generic (window, list, typing, arrows, the ipc toggle) lives
 // in components/PickerMenu.qml now. What stays here is only what makes
 // this menu an APP launcher: the entries (desktop entries), what counts
-// as a match, the recents-first sort, and the launch action (uwsm +
-// remember the id).
+// as a match, the recents-first sort, and the launch action (umbriel
+// spawn + remember the id).
 //
 // Rule of thumb while editing: if something here would make sense for
 // ANY menu, it belongs over in PickerMenu instead.
@@ -85,12 +85,17 @@ Scope {
     onChosen: function (entry) {
       var e = entry.payload;
       AppLauncherState.recordLaunch(e.id);
-      // uwsm only accepts spec-valid entry ids; steam shortcuts with
-      // spaces fail validation — pass their parsed Exec command instead
-      if (/^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$/.test(e.id))
-        Quickshell.execDetached(["uwsm", "app", "--", e.id + ".desktop"]);
-      else
-        Quickshell.execDetached(["uwsm", "app", "--", ...e.command]);
+      // umbriel msg spawn joins its remaining words into one shell command,
+      // so shell-quote each parsed Exec token first. Going through the
+      // compositor gives the app a launch activation token and a systemd
+      // scope (this replaces the removed uwsm).
+      function shq(s) {
+        return "'" + String(s).replace(/'/g, "'\\''") + "'";
+      }
+      var cmd = e.command.map(shq).join(" ");
+      if (e.workingDirectory)
+        cmd = "cd " + shq(e.workingDirectory) + " && " + cmd;
+      Quickshell.execDetached(["umbriel", "msg", "spawn", cmd]);
       picker.hide();
     }
   }
