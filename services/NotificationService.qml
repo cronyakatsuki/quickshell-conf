@@ -55,8 +55,12 @@ Singleton {
         appIcon: n.appIcon,
         time: Qt.formatDateTime(new Date(), "HH:mm")
       });
+      // defer one event-loop turn: mutating the popup Repeater's model
+      // synchronously here can interrupt Qt's delegate incubation (SIGSEGV)
       if (!root.dnd)
-        root.popups = root.popups.concat([n]);
+        Qt.callLater(() => {
+          root.popups = root.popups.concat([n]);
+        });
     }
   }
 
@@ -78,12 +82,16 @@ Singleton {
   function dismissPopup(n) {
     if (!n)
       return;
-    popups = popups.filter(p => p !== n);
-    n.tracked = false;
-    try {
-      if (!n.closed)
-        n.dismiss();
-    } catch (e) {}
+    // same deferral as onNotification — this runs from inside a delegate
+    // (Timer / MouseArea), the most reentrant moment for the Repeater
+    Qt.callLater(() => {
+      root.popups = root.popups.filter(p => p !== n);
+      n.tracked = false;
+      try {
+        if (!n.closed)
+          n.dismiss();
+      } catch (e) {}
+    });
   }
 
   function clearHistory() {
