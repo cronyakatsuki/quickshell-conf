@@ -11,6 +11,7 @@ import qs.osd
 import qs.app_launcher
 import qs.lockscreen
 import qs.polkit
+import qs.menus
 
 Scope {
   Bar {}
@@ -20,4 +21,5 @@ Scope {
   AppLauncher {}
   LockScreen {}
   Polkit {}
+  PowerMenu {}
 }
