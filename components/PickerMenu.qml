@@ -43,9 +43,9 @@ Scope {
   property var sortFn: null
   property string ipcTarget: "picker"
   property string prompt: ">"
-  property var charWidth: 40
-  property var itemCount: 10
-  property var fontSize: Theme.fontSizeLauncher
+  property real charWidth: 40
+  property int itemCount: 10
+  property real fontSize: Theme.fontSizeLauncher
 
   signal chosen(var entry)
 
