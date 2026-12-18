@@ -14,6 +14,11 @@
 //   sortFn(a,b)   list order (default: the order entries came in)
 //   filterEnabled false for tiny menus where searching makes no sense
 //   ipcTarget     its own `qs ipc call <target> toggle` name
+//   charWidth     panel width in avg chars (default: 40)
+//   itemCount     rows sized for; height stays fixed even when fewer
+//                 match (default: 10)
+//   fontSize      font pixel size for prompt + rows (default:
+//                 Theme.fontSizeLauncher)
 //   chosen(entry) Enter/click ends up here — the menu decides what
 //                 "picked" means (launch, power off, switch device...)
 //
@@ -38,6 +43,9 @@ Scope {
   property var sortFn: null
   property string ipcTarget: "picker"
   property string prompt: ">"
+  property var charWidth: 40
+  property var itemCount: 10
+  property var fontSize: Theme.fontSizeLauncher
 
   signal chosen(var entry)
 
@@ -147,24 +155,24 @@ Scope {
       TextMetrics {
         id: fontMetrics
         font.family: Theme.fontText
-        font.pixelSize: Theme.fontSizeLauncher
+        font.pixelSize: menu.fontSize
         text: "W"
       }
 
       TextMetrics {
         id: widthSample
         font.family: fontMetrics.font.family
-        font.pixelSize: Theme.fontSizeLauncher
+        font.pixelSize: menu.fontSize
         text: "0123456789abcdefghij" // 20 chars → /20 ≈ avg char width
       }
 
       // panel size — FIXED height, sized for maxVisible rows even when
       // fewer match. That is the trick that keeps the panel from jumping
       // around while typing.
-      readonly property int maxVisible: 10
+      readonly property int maxVisible: menu.itemCount
       readonly property int itemHeight: fontMetrics.height + 8
       // width = 40 chars of text + the ">" prompt glyph + paddings
-      readonly property int panelW: Math.round(widthSample.width / 20 * 40) + Theme.fontSizeLauncher + 4 + 45
+      readonly property int panelW: Math.round(widthSample.width / 20 * menu.charWidth) + menu.fontSize + 4 + 45
       readonly property int panelH: 5 + (fontMetrics.height + 10) + maxVisible * itemHeight + 12
 
       // click-away: this fills the whole screen behind the panel, so any
@@ -211,7 +219,7 @@ Scope {
               text: menu.prompt
               color: Theme.text
               font {
-                pixelSize: Theme.fontSizeLauncher
+                pixelSize: menu.fontSize
                 family: Theme.fontText
               }
             }
@@ -222,7 +230,7 @@ Scope {
               color: Theme.text
 
               font {
-                pixelSize: Theme.fontSizeLauncher
+                pixelSize: menu.fontSize
                 family: Theme.fontText
               }
 
@@ -295,7 +303,7 @@ Scope {
                 id: entryIcon
                 x: 10
                 anchors.verticalCenter: parent.verticalCenter
-                width: Theme.fontSizeLauncher + 4
+                width: menu.fontSize + 4
                 height: width
                 source: modelData.icon !== "" ? "image://icon/" + modelData.icon : ""
                 smooth: true
@@ -308,7 +316,7 @@ Scope {
                 text: modelData.label
                 color: Theme.text
                 font {
-                  pixelSize: Theme.fontSizeLauncher
+                  pixelSize: menu.fontSize
                   family: Theme.fontText
                 }
               }
