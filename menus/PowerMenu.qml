@@ -41,7 +41,7 @@ Scope {
       if (entry.payload === "reboot")
         Quickshell.execDetached(["systemctl", "reboot"]);
       if (entry.payload === "logout")
-        Quickshell.execDetached(["systemctl", "logout"]);
+        Quickshell.execDetached(["umbriel", "msg", "session-quit"]);
       if (entry.payload === "sleep")
         Quickshell.execDetached(["systemctl", "sleep"]);
       picker.hide();
