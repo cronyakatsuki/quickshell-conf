@@ -22,4 +22,5 @@ Scope {
   LockScreen {}
   Polkit {}
   PowerMenu {}
+  AudioOutput {}
 }
